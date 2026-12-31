@@ -26,7 +26,12 @@
     filtros.forEach((f) => f.setAttribute('aria-pressed', f.dataset.filtro === k));
   };
   filtros.forEach((f) => f.addEventListener('click', () => filtrar(f.dataset.filtro)));
-  $('#ver-trabajos').addEventListener('click', () => { const k = $('.lente').dataset.ver; k === 'papel' ? mostrar('papel') : filtrar(k); });
+  $('#ver-trabajos').addEventListener('click', () => filtrar($('.lente').dataset.ver));
+  // Tocar un servicio lleva a sus paquetes
+  const PAQUETES = { eventos: 'eventos', empresas: 'mensual', foto: 'sesiones', tresd: 'aire', papel: 'papel' };
+  const irPaquetes = (k) => { mostrar(PAQUETES[k]); $('#precios').scrollIntoView({ behavior: quieto ? 'auto' : 'smooth' }); };
+  $$('[data-elige]').forEach((b) => b.addEventListener('click', () => irPaquetes(b.dataset.elige)));
+  $('#ver-paquetes').addEventListener('click', (e) => { e.preventDefault(); irPaquetes($('.lente').dataset.ver); });
 
   const visor = $('#visor'), marco = $('#visor-marco'); let n = 0;
   const poner = () => { const t = lista[n], m = medio(t, true); marco.replaceChildren(m); $('#visor-titulo').textContent = t.titulo; if (t.video && !quieto) m.play().catch(() => {}); };
@@ -41,7 +46,7 @@
   // --- Precios
   const soles = (n) => 'S/ ' + n.toLocaleString('en-US'), lineas = (l) => el('ul', {}, ...l.map((t) => el('li', { textContent: t })));
   let tipo = Object.keys(precios.eventos.tipos)[0];
-  const pedir = (que, datos) => { cotizar(que); for (const k in datos) campo(k).value = datos[k]; armar(); };
+  const pedir = (que, datos) => { cotizar(que); for (const k in datos) { const c = campo(k); if (c instanceof RadioNodeList) c.forEach((x) => { x.checked = x.value === datos[k]; }); else c.value = datos[k]; } armar(); };
   const mostrar = (k) => {
     const p = precios[k], ofertas = p.tipos ? p.tipos[tipo] : p.ofertas;
     $$('[data-precio]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.precio === k));
@@ -50,7 +55,7 @@
     $('#ofertas').replaceChildren(...ofertas.map((o) => {
       const b = el('button', { type: 'button', className: 'btn', textContent: 'Cotizar' }); b.setAttribute('aria-label', 'Cotizar ' + o.nombre);
       b.addEventListener('click', () => pedir(o.que || p.que, { ...(p.tipos ? { tipo } : {}), ...o.elige }));
-      return el('article', { className: 'oferta' }, el('h3', { textContent: o.nombre }), el('p', { className: 'precio', textContent: soles(o.precio) }), el('p', { className: 'detalle-precio', textContent: o.nota || '' }), lineas(o.incluye), b);
+      return el('article', { className: 'oferta' }, el('h3', { textContent: o.nombre }), el('p', { className: 'precio', textContent: o.precio ? (o.suma ? '+ ' : '') + soles(o.precio) : 'A medida' }), el('p', { className: 'detalle-precio', textContent: o.nota || '' }), lineas(o.incluye), b);
     }));
     $('#notas').replaceChildren(...p.notas.map((n) => el('div', {}, el('h3', { textContent: n.titulo }), el('ul', {}, ...n.lista.map((x) => Array.isArray(x) ? el('li', {}, x[0], el('b', { textContent: x[1] })) : el('li', { textContent: x }))), ...(n.enlace ? [el('a', { className: 'enlace', href: n.enlace[1], target: '_blank', rel: 'noopener', textContent: n.enlace[0] })] : []))));
   };
@@ -90,7 +95,6 @@
     enviar.href = window.E29.wa(msj.textContent);
   };
   const cotizar = (k) => { if (f.que.value !== k) { f.que.value = k; preguntar(); } $('#contacto').scrollIntoView({ behavior: quieto ? 'auto' : 'smooth' }); };
-  $('#quiero').addEventListener('click', (e) => { e.preventDefault(); cotizar(DE[$('.lente').dataset.ver]); });
   f.que.addEventListener('change', preguntar); f.addEventListener('input', armar);
   f.addEventListener('submit', (e) => { e.preventDefault(); enviar.click(); });
   enviar.addEventListener('click', (e) => { armar(); if (!f.reportValidity()) e.preventDefault(); });

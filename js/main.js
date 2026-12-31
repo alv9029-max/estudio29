@@ -30,7 +30,7 @@
   const alBajar = () => {
     const y = scrollY, tope = inicio.offsetHeight - innerHeight;
     cabeza.classList.toggle('fuera', y > ultimo && y > innerHeight * 0.5); ultimo = y; cabeza.classList.toggle('solida', y > innerHeight * 0.9);
-    if (quieto || tope <= 0) return;
+    if (tope <= 0) return;
     avance = Math.min(1, Math.max(0, y / tope));
     const p = Math.min(1, avance / 0.97), r = 0.085 * svg.clientWidth, lleno = Math.hypot(innerWidth, innerHeight) / r;
     svg.style.transform = p ? `scale(${Math.pow(lleno, p * p * (3 - 2 * p))})` : '';
@@ -61,7 +61,7 @@
   const lente = $('.lente');
   const elegir = (k) => {
     if (lente.dataset.ver === k) return;
-    lente.dataset.ver = k; $('#detalle').textContent = INFO[k]; $('#ver-trabajos').textContent = k === 'papel' ? 'Ver precios' : 'Ver trabajos'; $('#ver-trabajos').href = k === 'papel' ? '#precios' : '#portafolio';
+    lente.dataset.ver = k; $('#detalle').textContent = INFO[k]; $('#ver-trabajos').hidden = k === 'papel';
     $$('[data-elige]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.elige === k)); casa();
   };
   $$('[data-elige]').forEach((b) => {

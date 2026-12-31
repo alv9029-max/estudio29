@@ -4,6 +4,7 @@
 html{background:var(--negro);color:var(--blanco);font:500 clamp(1.0625rem,1.2vw,1.25rem)/1.45 "Mona Sans",system-ui,sans-serif;-webkit-text-size-adjust:100%}
 html:not(.quieto){scroll-behavior:smooth}
 body{overflow-x:clip}
+[hidden]{display:none!important}
 a{color:inherit}
 button,select{font:inherit;color:inherit}
 button{background:none;border:0;padding:0;cursor:pointer}
@@ -25,7 +26,6 @@ h1,h2{font-weight:800;letter-spacing:-.045em;line-height:.95;text-wrap:balance}
 
 /* Inicio: al bajar, la pantalla entra por la pupila */
 .inicio{height:200svh}
-.quieto .inicio{height:100svh}
 .escena{position:sticky;top:0;height:100svh;min-height:34rem;overflow:hidden}
 .camara{position:absolute;width:min(60vw,112svh);aspect-ratio:480/380;right:max(-3vw,-4rem);top:50%;transform:translateY(-50%);-webkit-tap-highlight-color:transparent}
 .camara:focus-visible{outline-offset:-8px}
@@ -103,6 +103,7 @@ h1,h2{font-weight:800;letter-spacing:-.045em;line-height:.95;text-wrap:balance}
 .precios .filtros button{color:#5c5c5c}
 .precios .filtros button[aria-pressed=true]{color:var(--negro);text-decoration:underline;text-decoration-color:var(--naranja);text-decoration-thickness:4px;text-underline-offset:.4em}
 .tipos{display:flex;flex-wrap:wrap;gap:.1rem 1.4rem;padding:2.75rem var(--margen) 0}
+.notas:empty{padding:clamp(2rem,4vw,3.5rem) 0 0}
 .tipos:empty{display:none}
 .tipos button{font-size:clamp(1.5rem,2.7vw,3rem);font-weight:800;letter-spacing:-.04em;line-height:1.3;color:#767676;transition:color .2s}
 .tipos button[aria-pressed=true]{color:var(--negro)}

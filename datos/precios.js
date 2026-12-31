@@ -40,6 +40,15 @@
       ],
       notas: [{ titulo: 'Adicionales', lista: [['Tomas con dron', '+ S/ 50']] }],
     },
+    aire: {
+      que: 'dron',
+      ofertas: [
+        { nombre: 'Dron en eventos', precio: 200, suma: true, nota: 'Adicional a tu paquete', que: 'evento', elige: { extras: 'Dron' }, incluye: ['Grabación con dron en cualquier evento'] },
+        { nombre: 'Dron en fotos y videos', precio: 50, suma: true, nota: 'Adicional a tu paquete', que: 'video', elige: { dron: 'Sí' }, incluye: ['Para sesiones, reels, videos publicitarios y planes mensuales'] },
+        { nombre: 'Renders 3D', precio: null, nota: 'Cotizamos según tu proyecto', elige: { tipo: 'Render 3D' }, incluye: ['Visualización 3D', 'Proyectos inmobiliarios'] },
+      ],
+      notas: [],
+    },
     papel: {
       que: 'papel',
       ofertas: [
