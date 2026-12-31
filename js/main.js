@@ -29,7 +29,7 @@
 
   const alBajar = () => {
     const y = scrollY, tope = inicio.offsetHeight - innerHeight;
-    cabeza.classList.toggle('fuera', y > ultimo && y > innerHeight * 0.5); ultimo = y;
+    cabeza.classList.toggle('fuera', y > ultimo && y > innerHeight * 0.5); ultimo = y; cabeza.classList.toggle('solida', y > innerHeight * 0.9);
     if (quieto || tope <= 0) return;
     avance = Math.min(1, Math.max(0, y / tope));
     const p = Math.min(1, avance / 0.97), r = 0.085 * svg.clientWidth, lleno = Math.hypot(innerWidth, innerHeight) / r;
@@ -52,15 +52,16 @@
 
   // --- Servicios
   const INFO = {
-    eventos: 'Bodas, quinceañeros, fiestas y eventos, en foto y video.',
-    empresas: 'Publicidad, videos institucionales y contenido para redes.',
+    eventos: 'Bodas, XV años, cumpleaños, aniversarios, bautizos y eventos corporativos.',
+    empresas: 'Videos publicitarios y planes mensuales para tus redes.',
     foto: 'Retratos, sesiones, productos y gastronomía.',
     tresd: 'Tomas aéreas, visualización 3D y proyectos inmobiliarios.',
+    papel: 'Tarjetas de presentación, volantes y papelería en general, con diseño incluido.',
   };
   const lente = $('.lente');
   const elegir = (k) => {
     if (lente.dataset.ver === k) return;
-    lente.dataset.ver = k; $('#detalle').textContent = INFO[k];
+    lente.dataset.ver = k; $('#detalle').textContent = INFO[k]; $('#ver-trabajos').textContent = k === 'papel' ? 'Ver precios' : 'Ver trabajos'; $('#ver-trabajos').href = k === 'papel' ? '#precios' : '#portafolio';
     $$('[data-elige]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.elige === k)); casa();
   };
   $$('[data-elige]').forEach((b) => {

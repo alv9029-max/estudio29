@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
 <title>estudio29 | Foto y video</title>
-<meta name="description" content="Foto y video para eventos y empresas, tomas con dron y renders 3D.">
+<meta name="description" content="Foto y video para eventos y empresas, planes mensuales para redes, dron, renders 3D y papelería.">
 <meta name="theme-color" content="#000000">
 <link rel="icon" href="img/icono.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/mona-sans.woff2" as="font" type="font/woff2" crossorigin>
@@ -44,7 +44,7 @@
     </button>
     <div class="titular">
       <h1>Foto y video<br>sin pestañear</h1>
-      <p>Eventos, empresas, fotografía, dron y 3D.</p>
+      <p>Eventos, empresas, fotografía, dron, 3D y papelería.</p>
       <p><a class="btn" href="#contacto">Cotizar por WhatsApp</a></p>
     </div>
     <div class="flash" aria-hidden="true"></div>
@@ -57,6 +57,7 @@
     <svg class="vista v-eventos" viewBox="0 0 400 400"><g class="aros"><circle cx="160" cy="210" r="78"/><circle cx="240" cy="210" r="78"/><path d="M160 210m55.150 55.150a78 78 0 0 0 0-110.300"/></g><path class="diamante" d="M240 134 212 104 224 86H256L268 104Z"/></svg>
     <svg class="vista v-empresas" viewBox="0 0 400 400"><rect class="celu" x="128" y="64" width="144" height="272" rx="22"/><path class="play" d="M176 156 240 200 176 244Z"/><rect class="barra" x="148" y="300" width="104" height="8"/></svg>
     <svg class="vista v-foto" viewBox="0 0 400 400"><g class="retrato"><circle cx="200" cy="160" r="62"/><path d="M78 400C78 292 138 248 200 248S322 292 322 400Z"/></g><path class="enfoque" d="M96 130V84H142M258 84H304V130M304 270V316H258M142 316H96V270"/></svg>
+    <svg class="vista v-papel" viewBox="0 0 400 400"><g class="hojas"><rect class="h1" x="92" y="130" width="216" height="130"/><rect class="h2" x="92" y="130" width="216" height="130"/><g class="h3"><rect x="92" y="130" width="216" height="130"/><path d="M116 160H200V174H116ZM116 188H176V196H116ZM116 206H188V214H116Z"/><circle cx="262" cy="196" r="24"/></g></g></svg>
     <canvas class="vista v-tresd" width="800" height="800"></canvas>
   </div>
   <ul class="lista">
@@ -64,8 +65,9 @@
     <li><button type="button" data-elige="empresas" aria-pressed="false">Video para empresas</button></li>
     <li><button type="button" data-elige="foto" aria-pressed="false">Fotografía</button></li>
     <li><button type="button" data-elige="tresd" aria-pressed="false">Dron y renders 3D</button></li>
+    <li><button type="button" data-elige="papel" aria-pressed="false">Papelería</button></li>
   </ul>
-  <div class="detalle"><p id="detalle" aria-live="polite">Bodas, quinceañeros, fiestas y eventos, en foto y video.</p><p class="acciones"><a class="btn" id="ver-trabajos" href="#portafolio">Ver trabajos</a><a class="enlace" id="quiero" href="#contacto">Quiero algo así</a></p></div>
+  <div class="detalle"><p id="detalle" aria-live="polite">Bodas, XV años, cumpleaños, aniversarios, bautizos y eventos corporativos.</p><p class="acciones"><a class="btn" id="ver-trabajos" href="#portafolio">Ver trabajos</a><a class="enlace" id="quiero" href="#contacto">Quiero algo así</a></p></div>
 </section>
 
 <section class="portafolio" id="portafolio">
@@ -77,24 +79,27 @@
 </section>
 
 <section class="precios" id="precios">
-  <h2>Precios para eventos</h2>
-  <p id="aviso-precios">Precios por confirmar.</p>
-  <ul class="paquetes" id="paquetes"></ul>
+  <div class="porta-cabeza"><h2>Precios</h2>
+    <div class="filtros" role="group" aria-label="Elegir servicio"><button type="button" data-precio="eventos">Eventos</button><button type="button" data-precio="mensual">Planes mensuales</button><button type="button" data-precio="sesiones">Fotos y videos</button><button type="button" data-precio="papel">Papelería</button></div>
+  </div>
+  <div class="tipos" id="tipos" role="group" aria-label="Tipo de evento"></div>
+  <div class="ofertas" id="ofertas" aria-live="polite"></div>
+  <div class="notas" id="notas"></div>
 </section>
 
 <section class="contacto" id="contacto">
   <h2>¿Qué grabamos?</h2>
   <form id="pedido">
-    <p class="frase"><label>Necesito <select name="que"><option value="evento" data-pide="la cobertura de un evento">cubrir un evento</option><option value="video">un video</option><option value="mensual">contenido todos los meses</option><option value="fotos">una sesión de fotos</option><option value="dron">dron o renders 3D</option></select></label></p>
+    <p class="frase"><label>Necesito <select name="que"><option value="evento" data-pide="la cobertura de un evento">cubrir un evento</option><option value="video">un video</option><option value="mensual">contenido todos los meses</option><option value="fotos">una sesión de fotos</option><option value="dron">dron o renders 3D</option><option value="papel">papelería impresa</option></select></label></p>
     <div class="campos">
       <label>¿Cómo te llamas?<input name="nombre" type="text" autocomplete="name" maxlength="60" required></label>
       <div id="preguntas"></div>
       <label>¿Cuál es tu presupuesto?<input name="presupuesto" type="text" maxlength="60" placeholder="Opcional"></label>
       <label class="ancho">¿Algo más que debamos saber?<textarea name="detalles" rows="3" maxlength="600" placeholder="Ideas, enlaces de referencia o detalles"></textarea></label>
     </div>
-    <div class="envio"><h3>Tu mensaje</h3><p id="mensaje"></p><button class="btn" type="submit">Enviar por WhatsApp</button></div>
+    <div class="envio"><h3>Tu mensaje</h3><p id="mensaje"></p><a class="btn" id="enviar" target="_blank" rel="noopener" href="#contacto">Enviar por WhatsApp</a></div>
   </form>
-  <footer><svg class="marca" role="img" aria-label="estudio29"><use href="#marca"/></svg><p>© 2026 estudio29 audiovisual</p>
+  <footer><svg class="marca" role="img" aria-label="estudio29"><use href="#marca"/></svg><p><a href="tel:+51914444199">914 444 199</a><br><a href="mailto:estudio29marketingagenci@gmail.com">estudio29marketingagenci@gmail.com</a></p><p>© 2026 estudio29 audiovisual</p>
     <details><summary>Créditos de las muestras</summary><p>Fotos: StockSnap, CC0. Video: <a href="https://commons.wikimedia.org/wiki/File:Oregon_Coast_Odyssey-_FPV_Drone_Captures_Stunning_Ocean_Views.webm">Oregon Coast Odyssey</a>, EagleView Studios, <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>, recortado.</p></details></footer>
 </section>
 </main>
